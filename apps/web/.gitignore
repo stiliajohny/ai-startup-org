@@ -1,0 +1,11 @@
+node_modules
+.next
+*.tsbuildinfo
+
+# Keep the source catalogue despite global lib/ ignore rules.
+!/lib/
+!/lib/**
+
+# Include product imagery despite global Public/ ignore rules.
+!/public/
+!/public/**
