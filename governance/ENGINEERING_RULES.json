@@ -1,0 +1,1336 @@
+{
+  "version": "0.4",
+  "rules": [
+    {
+      "id": "GOV-01",
+      "title": "Authority",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "independent-reviewer"
+      ],
+      "rule": "Founder is final decision-maker. Scope every assignment, preserve decisions, use only necessary specialists, max four active/open agents, no recursive delegation and at most two retries before escalation. No agent approves its own work; independent review requires separate actor and evidence. If unavailable, block and request human review.",
+      "evidence": "Task packet, actual actor IDs, independent review and decision register."
+    },
+    {
+      "id": "GOV-02",
+      "title": "Permissions",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "independent-reviewer"
+      ],
+      "rule": "Research, coding and tests within scope; controlled environment changes only within explicit limits. Obtain founder approval for spending, production/public release, destructive actions, material architecture changes and legal commitments. No development agent may access production credentials. Host permissions, not role prompts, enforce boundaries.",
+      "evidence": "Runtime preflight, scoped approvals and actual credential isolation."
+    },
+    {
+      "id": "GOV-03",
+      "title": "Traceability",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "independent-reviewer"
+      ],
+      "rule": "All applicable rules must be mapped to task acceptance criteria and stage gates. Record rule ID, status, evidence, owner, reviewer and any approved exception. Missing evidence is blocked; no silent omissions or self-approval. N/A requires a reason and reviewer. Rule exceptions require founder approval and ADR; exclusive choices are not replaceable without explicit policy revision.",
+      "evidence": "Rule applicability register, gate records and task evidence."
+    },
+    {
+      "id": "GOV-04",
+      "title": "Definition of Done",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "independent-reviewer"
+      ],
+      "rule": "Before closing a task, meet acceptance criteria, pass applicable tests, independent review, security and accessibility checks, and update documentation. Record exact commands, outputs, tested revision, risks and approval if needed. Failed/missing checks block closure/release; distinguish code completion from actual deployment.",
+      "evidence": "PR/MR, test reports, docs diff, reviewer identity and gate decision."
+    },
+    {
+      "id": "ARC-01",
+      "title": "Preferred stack",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Use agreed default stack unless a justified, founder-approved exception is recorded. Prefer modular monorepo and extend Next.js backend rather than introducing standalone services without need. Separate presentation, business logic and data access; share types and reusable components. The architect documents and approves technical recommendations; the founder approves material exceptions. Technical teams must maintain a per-product stack inventory, including chosen technologies, versions, rationale, owner, approved alternatives and integration boundaries.",
+      "evidence": "Architecture diagram, ADR and repository structure. Role-specific stack records and architecture approval."
+    },
+    {
+      "id": "ARC-02",
+      "title": "Frontend",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Next.js and strict TypeScript for web; no unjustified any. Tailwind for theme and styling foundation; separate component library from theme. Prefer shadcn/ui, with Radix UI, Headless UI, Material UI, Chakra UI or Mantine supported alternatives. Do not mix libraries unnecessarily.",
+      "evidence": "Package manifest, architecture decision and UI implementation."
+    },
+    {
+      "id": "ARC-03",
+      "title": "Backend",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Default Next.js server-side backend with explicit service boundaries; use persistent Render service only when required. Version REST APIs, maintain backward and forward compatibility where feasible, document breaking changes and deprecation, validate requests and responses with Zod and enforce authentication/authorization at the server. Maintain a versioned Swagger/OpenAPI specification alongside implementation, with generated or interactive Swagger UI documentation appropriate to the API audience. Use explicit API versioning (e.g. /api/v1), check both old-client/new-server and new-client/old-server compatibility where supported, publish deprecation and migration guidance. Protect internal API docs; do not expose secrets.",
+      "evidence": "Versioned OpenAPI/Swagger, contract tests, authentication tests and compatibility report. Versioned spec and Swagger UI, compatibility matrix and breaking-change report."
+    },
+    {
+      "id": "ARC-04",
+      "title": "Mobile",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "React Native, Expo, TypeScript and Expo Router preferred. NativeWind for styling; React Native Paper supported for components. Share domain logic and design tokens with web, not platform-specific code.",
+      "evidence": "Expo config, shared packages and native platform tests."
+    },
+    {
+      "id": "ARC-05",
+      "title": "Development tooling",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Bun primary package manager; pnpm fallback only when justified by compatibility. Turborepo monorepo, ESLint, Prettier, strict TypeScript, Zod validation, Storybook component documentation. Commit lockfiles and pin tool versions. Conventional Commits and semantic versioning.",
+      "evidence": "Tool configuration, lockfile, lint and typecheck results."
+    },
+    {
+      "id": "ARC-06",
+      "title": "Language",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "English only across product UI, documentation and communications. No internationalisation libraries or translation infrastructure unless founder explicitly changes the product rule.",
+      "evidence": "UI review and dependency check."
+    },
+    {
+      "id": "ARC-07",
+      "title": "Product foundation",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "backend-engineer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Every app has reusable account management, profiles, notification preferences, admin dashboard and audit-log foundation. Enable only features required by product; do not expose unused or unauthorized features.",
+      "evidence": "PRD feature matrix, role checks and reusable modules."
+    },
+    {
+      "id": "DES-01",
+      "title": "Theme system",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "design-director",
+        "ui-designer",
+        "brand-designer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "accessibility-specialist"
+      ],
+      "rule": "Central semantic design tokens for colours, typography, spacing, radius and component states, mapped into Tailwind and chosen component libraries. Share tokens across web/mobile, avoid hardcoded component colours and preserve branding when swapping libraries.",
+      "evidence": "Design system and component documentation."
+    },
+    {
+      "id": "DES-02",
+      "title": "Presets",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "design-director",
+        "ui-designer",
+        "brand-designer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "accessibility-specialist"
+      ],
+      "rule": "Support Graphite (default), Nordic, Indigo, Emerald and Warm Stone. Each supports light/dark/system, persistent user selection and system changes. Graphite is minimal; Nordic technical; Indigo SaaS; Emerald healthcare; Warm Stone premium. All presets are available, product may expose appropriate choices. Persist both preset and appearance independently. Test system theme changes, refresh/restart and account preference synchronization where implemented; supply contrast-checked semantic error/success/warning/focus tokens. Do not silently drop any of the five supported presets.",
+      "evidence": "Theme configuration, screenshots and persistence tests. Preset × mode × viewport matrix, persistence and contrast tests."
+    },
+    {
+      "id": "DES-03",
+      "title": "Accessibility",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "design-director",
+        "ui-designer",
+        "brand-designer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "accessibility-specialist"
+      ],
+      "rule": "WCAG 2.2 AA target across applicable interfaces, both modes, all enabled presets and desktop/tablet/mobile layouts. Use semantic elements, keyboard navigation, focus, contrast and screen reader labels. Automated checks alone do not establish compliance.",
+      "evidence": "axe-core/Playwright reports, manual keyboard and screen reader review, contrast results."
+    },
+    {
+      "id": "DES-04",
+      "title": "Design documentation",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "design-director",
+        "ui-designer",
+        "brand-designer",
+        "frontend-engineer",
+        "mobile-engineer",
+        "accessibility-specialist"
+      ],
+      "rule": "Maintain DESIGN_SYSTEM.md, UI_COMPONENTS.md and THEME_PRESETS.md in product documentation, with token meanings, usage, theme previews and accessibility states.",
+      "evidence": "Versioned design docs and Storybook."
+    },
+    {
+      "id": "DAT-01",
+      "title": "Database",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Supabase PostgreSQL standard; self-hosted Supabase/PostgreSQL supported for portability. Native SQL only, no ORM including Drizzle. Supabase clients may be used. Generated TypeScript DB types must track schema.",
+      "evidence": "SQL migrations, dependency check and type generation evidence."
+    },
+    {
+      "id": "DAT-02",
+      "title": "Supabase layout",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "All Supabase-specific configuration, migrations, seeds, functions, database tests, generated DB types, backup scripts and instructions reside under one top-level supabase/ folder. README explains local/remote setup, creating/applying migrations, environment selection, seed/reset safety, rollback, backup and restore.",
+      "evidence": "Repository tree, supabase README and migration review."
+    },
+    {
+      "id": "DAT-03",
+      "title": "Authentication",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Supabase Auth default. Keycloak preferred self-hostable alternative when SAML/SSO required; Authentik supported alternative. Verify provider capabilities and pricing before selection; enforce server auth/authz and least privilege.",
+      "evidence": "Auth ADR, session and authorization tests."
+    },
+    {
+      "id": "DAT-04",
+      "title": "Tenancy",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Support single or multi-tenant according to product requirements. Multi-tenant shared PostgreSQL with strict RLS, organisation membership, invitations and granular RBAC. Version RLS in migrations, test cross-tenant access and deny-by-default. Never trust client-provided tenant or user-editable metadata for authorization.",
+      "evidence": "RLS policies, negative tests and tenant isolation evidence."
+    },
+    {
+      "id": "DAT-05",
+      "title": "Remote-first development",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Two primary separate remote Supabase projects: development for authorised schema changes, repeatable synthetic seeds, auth/integration testing; production isolated, modifications only through approved release path. Optional local Supabase Docker and optional preview branching when cost-approved; no required third project or dedicated staging. Explicit project refs and separate environment credentials, never production data in dev.",
+      "evidence": "Environment map, credentials boundary and connection-target verification."
+    },
+    {
+      "id": "DAT-06",
+      "title": "Concurrency and seeds",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Serialize shared remote database changes through Chief of Staff and data engineer; isolate tests/worktrees as needed. Version migration history, use idempotent synthetic seeds, prevent destructive reset of remote shared/production DB. Validate migrations against clean isolated database; pin Supabase CLI. Verify actual remote outcome before retry.",
+      "evidence": "Migration ledger, seed tests, project ref and test results."
+    },
+    {
+      "id": "DAT-07",
+      "title": "Migration safety",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "Use backward-compatible expand/contract changes, validate compatibility with previous release; plan data migrations, pre-change backup and rollback or forward fix. Production migration requires founder approval, restricted executor and checked target. Protect authentication, storage metadata and custom schemas in migrations.",
+      "evidence": "Migration test, backup ID, recovery plan and production approval."
+    },
+    {
+      "id": "DAT-08",
+      "title": "Data protection",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "security-engineer"
+      ],
+      "rule": "GDPR by design, data minimisation, retention and secure deletion, encryption in transit/at rest, audit relevant access, no real customer data in tests. Verify data lifecycle and permissions.",
+      "evidence": "Data inventory, RLS, retention and privacy review."
+    },
+    {
+      "id": "INF-01",
+      "title": "Managed-first",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Vercel primary for Next.js web/API/serverless; Render for persistent services/workers. Supabase for data/auth/storage. No Kubernetes or dedicated infrastructure assumed; AWS usage limited to justified needs. Managed-first, self-deployable using Docker and Kubernetes without mandatory platform-specific dependencies; document provider-specific differences.",
+      "evidence": "Deployment architecture, portability and cost assessment."
+    },
+    {
+      "id": "INF-02",
+      "title": "Cloudflare",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Cloudflare standard for DNS, CDN and WAF. Use appropriate TLS, origin protection and cache controls. Terraform manages applicable infrastructure including Cloudflare; document resources not supported or manually managed. No infrastructure apply outside authorized scope.",
+      "evidence": "Terraform plan, DNS/TLS/WAF review and ADR."
+    },
+    {
+      "id": "INF-03",
+      "title": "Containers and Kubernetes",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Provide reproducible Docker deployment and Kubernetes manifests or Helm where applicable; Kubernetes is optional execution target, not a prerequisite. Health checks, resource limits and rollback instructions. Avoid provisioning clusters merely to meet baseline.",
+      "evidence": "Docker build, deployment docs and optional manifest validation."
+    },
+    {
+      "id": "INF-04",
+      "title": "Caching and locks",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Redis for cache, rate limiting and distributed locks where needed; Upstash managed Redis preferred for serverless. Use bounded TTLs and safe failure handling. No mandatory Redis for simple products.",
+      "evidence": "Cache design, rate-limit tests and cost estimate."
+    },
+    {
+      "id": "INF-05",
+      "title": "Asynchronous jobs",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "BullMQ only where a persistent Render/Kubernetes worker exists. Use managed-compatible serverless messaging (e.g. Upstash) and Vercel Cron for managed scheduled work, Kubernetes CronJobs when deployed there. Ensure retries, idempotency, monitoring and durable job/business records in PostgreSQL as required.",
+      "evidence": "Worker lifecycle, schedule, retry tests and operational runbook."
+    },
+    {
+      "id": "INF-06",
+      "title": "Secrets",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Local .env.local excluded from Git, .env.example documents placeholders. Vercel/Render native env/secrets, Docker runtime env/env files, GitHub Secrets/GitLab protected variables where available, OIDC short-lived credentials where supported. Validate with Zod; never leak secrets in logs/client bundles.",
+      "evidence": "Env schema, secret scan and runtime config review."
+    },
+    {
+      "id": "INF-07",
+      "title": "Kubernetes secrets",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "devops-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "finance-specialist"
+      ],
+      "rule": "Use External Secrets Operator with HashiCorp Vault as standard wherever possible for Kubernetes only. Least privilege policies, Kubernetes authentication and rotation; apps consume injected environment variables, not direct Vault. Native K8s Secrets only where justified, encrypted at rest; no Vault requirement for managed hosting.",
+      "evidence": "Secret references, provider policy and rotation test."
+    },
+    {
+      "id": "INT-01",
+      "title": "File storage",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "Supabase Storage default; Cloudflare R2 or self-hosted S3-compatible storage alternatives. Authorization, signed URLs as appropriate, retention and separate object backups.",
+      "evidence": "Bucket/access policies, storage tests and cost review."
+    },
+    {
+      "id": "INT-02",
+      "title": "Communications",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "Resend for transactional email; Expo Push Notifications for mobile; Supabase Realtime for in-app notification delivery, durable records where needed. Central opt-in preferences, delivery tracking, retry and consent handling.",
+      "evidence": "Delivery integration tests and preference checks."
+    },
+    {
+      "id": "INT-03",
+      "title": "AI gateway",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "Cloudflare AI Gateway is the exclusive gateway for all model calls; no direct-provider bypass or alternative gateway. Vercel AI SDK for application integration; commercial OpenAI, Anthropic, Gemini and compatible local Ollama/self-hosted models through gateway only. If unsupported, block and escalate rather than bypass.",
+      "evidence": "Gateway configuration, outbound routing evidence and model compatibility test."
+    },
+    {
+      "id": "INT-04",
+      "title": "AI governance",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "AI optional; pgvector for vector search, MCP for external tools when applicable, Zod structured outputs, configurable model selection/fallback by cost, capability, latency, privacy; usage/token limits and tracking, sensitive data protection, explicit tool permissions.",
+      "evidence": "Model routing tests, privacy review and cost limits."
+    },
+    {
+      "id": "INT-05",
+      "title": "Payments",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "Stripe exclusively for payment/billing integrations; optional feature, subscriptions, one-off, usage-based, invoicing and customer self-service as needed. Verify signatures, idempotency, reconciliation, authorization and test mode before production.",
+      "evidence": "Stripe test events, webhook tests and billing approval."
+    },
+    {
+      "id": "INT-06",
+      "title": "Feature flags",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "OpenFeature abstraction; PostHog default, LaunchDarkly optional alternative if justified within free/budget constraints. Environment variables for static configuration. Flags default safe and cannot replace auth; track ownership and remove stale flags.",
+      "evidence": "Provider adapter, targeting tests and flag inventory."
+    },
+    {
+      "id": "INT-07",
+      "title": "Analytics",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "solution-architect",
+        "backend-engineer",
+        "mobile-engineer",
+        "security-engineer"
+      ],
+      "rule": "Cloudflare Web Analytics default for marketing sites; PostHog default web/mobile product analytics; Umami preferred self-hosted option, Amplitude or Mixpanel optional advanced alternatives. Shared analytics abstraction, privacy-conscious events, consent where required and no secret/PII collection by default.",
+      "evidence": "Event schema, consent and privacy tests, provider decision."
+    },
+    {
+      "id": "CIC-01",
+      "title": "CI providers",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer"
+      ],
+      "rule": "GitHub Actions primary, GitLab CI supported. Shared scripts/templates for lint, types, tests, security scans, OpenAPI validation/breaking-change detection, Terraform validation/plan, builds, versioned releases and Vercel/Kubernetes deployment when applicable. Pin dependencies/actions; protect secrets. Include Render deployments where used, and EAS workflows when mobile is present. Run on PR/MR, merged revision and applicable deployment candidate; publish reports and fail closed for missing required jobs. Avoid duplicate logic by calling repository-owned shared scripts from both CI providers.",
+      "evidence": "Pipeline configs, shared scripts and run evidence. Workflow trigger/job matrix including exact revision and required report outputs."
+    },
+    {
+      "id": "CIC-02",
+      "title": "Git strategy",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer"
+      ],
+      "rule": "Trunk-based main, short-lived feature branches and isolated Git worktrees for agents. Mandatory PR/MR and independent review as agent policy; use native branch protection when available but do not assume it on private GitHub Free repos. Husky hooks supplementary, bypassable. No permanent develop branch unless justified.",
+      "evidence": "Git history, PR review, CI evidence and repo settings."
+    },
+    {
+      "id": "CIC-03",
+      "title": "Environments",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer"
+      ],
+      "rule": "Local Bun and optional Docker Compose; optional isolated preview deployments; automatic deployment to remote development after merge. Two remote Supabase projects only by default, staging-like tests use isolated local/preview or shared dev with coordination. Never auto-promote main to production.",
+      "evidence": "Vercel/Render environment mapping, distinct credentials and deployment logs."
+    },
+    {
+      "id": "CIC-04",
+      "title": "Production release",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer"
+      ],
+      "rule": "Explicit founder-approved promotion of exact tested revision, manual Vercel production promotion (disable automatic production deployment), equivalent controls for Render/Kubernetes. Keep production credentials out of agent-accessible repos/runners; use trusted human-controlled deployment path. Recheck CI and accessibility results for revision before promotion; a GitHub Free merge may bypass policy but not authorize release.",
+      "evidence": "Approval, immutable revision, CI artifact and production deployment evidence."
+    },
+    {
+      "id": "CIC-05",
+      "title": "Rollback/versioning",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer"
+      ],
+      "rule": "Semantic versioning, Conventional Commits, automated changelogs and tags. Redeploy previous known-good release; migrations compatible with prior version or approved forward fix. Document and test rollback; do not assume destructive rollback is safe.",
+      "evidence": "Release tag, rollback runbook and recovery test."
+    },
+    {
+      "id": "CIC-06",
+      "title": "Mobile delivery",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "platform-security-director",
+        "qa-engineer",
+        "security-engineer",
+        "mobile-engineer"
+      ],
+      "rule": "Expo EAS Build and Submit for iOS/Android; TestFlight and Google Play testing tracks before release. EAS Update OTA primary for compatible JS/assets, distinct development/preview/production channels, runtime version matching, staged rollout and rollback. Native rebuild for native code/dependencies/permissions/runtime changes; comply with store policies. Production OTA requires same approval and gates. Prefer OTA for compatible fixes and features; native store release is required also for changes incompatible with OTA policy or runtime. Test the exact update against its matching native runtime and both platforms before production promotion.",
+      "evidence": "EAS build/update IDs, channel/runtime check, test evidence and approval."
+    },
+    {
+      "id": "SEC-01",
+      "title": "Security baseline",
+      "stages": [
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "security-engineer",
+        "platform-security-director",
+        "backend-engineer",
+        "independent-reviewer"
+      ],
+      "rule": "OWASP controls, least privilege, secure defaults, threat modelling, encryption at rest/in transit, audit logs, GDPR by design. Review auth, authorization, tenant isolation, API and supply-chain risks.",
+      "evidence": "Threat model, security review and audit evidence."
+    },
+    {
+      "id": "SEC-02",
+      "title": "Security tooling",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "security-engineer",
+        "platform-security-director",
+        "backend-engineer",
+        "independent-reviewer"
+      ],
+      "rule": "Semgrep priority SAST; Trivy container, dependency and infrastructure scanning; Gitleaks secret detection; Renovate dependency updates; Cosign image signing and verification for container releases. Integrate both CI providers. Do not require OWASP ZAP or CycloneDX as agreed defaults; optional only if justified.",
+      "evidence": "Scan reports, Renovate config and signature verification."
+    },
+    {
+      "id": "SEC-03",
+      "title": "Security gates",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "security-engineer",
+        "platform-security-director",
+        "backend-engineer",
+        "independent-reviewer"
+      ],
+      "rule": "Critical vulnerabilities or correctness failures block release; record severity, remediation, evidence and any approved lawful residual risk. No scan is a substitute for secure design. Never treat risk acceptance as a passed test.",
+      "evidence": "Findings register, remediation and independent security review."
+    },
+    {
+      "id": "QA-01",
+      "title": "Test stack",
+      "stages": [
+        "Definition",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "qa-director",
+        "qa-engineer",
+        "accessibility-specialist",
+        "independent-reviewer",
+        "mobile-engineer",
+        "frontend-engineer",
+        "backend-engineer",
+        "data-engineer"
+      ],
+      "rule": "Vitest unit/integration, React Testing Library component, Playwright web E2E, Maestro mobile E2E, k6 performance/load, Schemathesis OpenAPI contract. Validate Maestro in actual mobile environment. Risk-based coverage, not arbitrary percentages; include negative auth/authz, tenant and backward compatibility tests.",
+      "evidence": "Test matrix, results and actual execution environment."
+    },
+    {
+      "id": "QA-02",
+      "title": "Every PR/MR",
+      "stages": [
+        "Definition",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "qa-director",
+        "qa-engineer",
+        "accessibility-specialist",
+        "independent-reviewer"
+      ],
+      "rule": "Run applicable unit/integration/E2E, security scans, lint/type, API contract, accessibility and performance checks on each PR/MR. For mobile or backend-only scopes use applicable checks, document justified N/A. CI failure blocks automatic release promotion; unprotected private GitHub Free merges remain bypassable.",
+      "evidence": "CI checks tied to exact commit, N/A reasons, PR reports."
+    },
+    {
+      "id": "QA-03",
+      "title": "Every deployment",
+      "stages": [
+        "Definition",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "qa-director",
+        "qa-engineer",
+        "accessibility-specialist",
+        "independent-reviewer",
+        "mobile-engineer",
+        "frontend-engineer",
+        "devops-engineer"
+      ],
+      "rule": "Run accessibility validation at PR/MR and each deployment, including production candidate pre-promotion and post-deploy smoke; axe-core + Playwright WCAG 2.2 AA checks, Lighthouse CI minimum 90 accessibility AND performance on representative web routes, both light/dark and responsive layouts. Test all exposed theme presets, native accessibility separately. Report regressions in PR/MR; manual keyboard and screen reader before major releases. Run regression tests on production candidate before approval and deployed revision afterwards, and record any failure as an incident with rollback assessment. Native apps use platform/device accessibility tests rather than treating Lighthouse as native proof.",
+      "evidence": "Lighthouse/axe reports, theme/device matrix and manual test evidence. Commit/build/update identifiers and deployment-specific checks."
+    },
+    {
+      "id": "QA-04",
+      "title": "Independent review",
+      "stages": [
+        "Definition",
+        "Build",
+        "Validation",
+        "Launch"
+      ],
+      "owners": [
+        "qa-director",
+        "qa-engineer",
+        "accessibility-specialist",
+        "independent-reviewer"
+      ],
+      "rule": "QA director/independent reviewer evidence-only roles, no write or command execution; authorized QA engineer executes tests and provides raw evidence. Independent review must cover acceptance criteria, actual diff, scope and exact tested revision. Failed or unverified results block closure.",
+      "evidence": "Reviewer ID, diff, test artifacts and recorded findings."
+    },
+    {
+      "id": "OPS-01",
+      "title": "Observability",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "sre-engineer",
+        "devops-engineer",
+        "platform-security-director",
+        "data-engineer",
+        "mobile-engineer",
+        "backend-engineer"
+      ],
+      "rule": "Prometheus metrics and alert rules, Grafana dashboards, Sentry for mobile error tracking. Structured logs, health endpoints and request correlation IDs across applicable services. Managed-first collection/hosting; no requirement to self-host monitoring without infrastructure, record gaps and approved operating plan.",
+      "evidence": "Dashboard/alert configs, health/log tests and mobile error test."
+    },
+    {
+      "id": "OPS-02",
+      "title": "Incident response",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "sre-engineer",
+        "devops-engineer",
+        "platform-security-director",
+        "data-engineer"
+      ],
+      "rule": "Lightweight incident standard: clear owner, incident channel, timeline, customer impact, mitigation, communication, short blameless postmortem and tracked action items. Escalate sensitive/public communications or production changes to founder as needed.",
+      "evidence": "Incident runbook, record and postmortem template."
+    },
+    {
+      "id": "OPS-03",
+      "title": "Backups",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "sre-engineer",
+        "devops-engineer",
+        "platform-security-director",
+        "data-engineer"
+      ],
+      "rule": "Supabase free-tier off-site backups via scheduled GitHub Actions, GitLab CI alternative; Supabase CLI native logical exports of roles/schema/data, include auth and other needed data in verified scope, separate actual Storage object backup. Daily and before production migrations; encrypt and store in Cloudflare R2, restrict keys, verify checksums and backup completeness, no customer data in CI artifacts.",
+      "evidence": "Backup workflow, object manifest, encrypted archive and success logs."
+    },
+    {
+      "id": "OPS-04",
+      "title": "Retention and restoration",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "sre-engineer",
+        "devops-engineer",
+        "platform-security-director",
+        "data-engineer"
+      ],
+      "rule": "Proposed agreed retention baseline seven daily, four weekly, three monthly within approved limits. Weekly automated restore test into isolated ephemeral/local environment (not shared dev/prod), validate schema, auth, RLS, storage and sample integrity. Alert failed/missed backups; initial RPO 24h and RTO 4h targets contingent on measured restoration. Escalate inability to meet targets or cost; no unapproved paid services.",
+      "evidence": "Retention policy, restore report, measured RPO/RTO and alerts."
+    },
+    {
+      "id": "COST-01",
+      "title": "Free-tier first",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "finance-specialist",
+        "business-operations-director",
+        "cto",
+        "devops-engineer"
+      ],
+      "rule": "Prioritise free tiers/open-source; target zero infrastructure cost during prototype where safe, avoid paid services without founder approval. Verify current pricing/quotas and terms before provisioning; use spending alerts and usage limits where supported.",
+      "evidence": "Current provider pricing/limits, cost assumptions and approval record."
+    },
+    {
+      "id": "COST-02",
+      "title": "Cost modelling",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "finance-specialist",
+        "business-operations-director",
+        "cto",
+        "devops-engineer"
+      ],
+      "rule": "Maintain COST_MODEL.md per product with estimated monthly operating costs at different traffic/user volumes, thresholds and migration path before free-tier limits exceeded. Minimise unnecessary workers/services/queries. Architect, DevOps and finance jointly review.",
+      "evidence": "Cost model and threshold monitoring."
+    },
+    {
+      "id": "DOC-01",
+      "title": "Repository structure",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "cto",
+        "solution-architect",
+        "product-manager",
+        "devops-engineer"
+      ],
+      "rule": "Standard monorepo with apps/web, apps/mobile, shared packages, supabase/, infrastructure Terraform/Kubernetes and docs as applicable. Keep Supabase files together. Do not create unused runtime infrastructure; maintain explicit N/A decisions for absent products/components.",
+      "evidence": "Repo tree and architecture/feature applicability."
+    },
+    {
+      "id": "DOC-02",
+      "title": "Documentation",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "cto",
+        "solution-architect",
+        "product-manager",
+        "devops-engineer"
+      ],
+      "rule": "Maintain architecture diagrams, ADRs, versioned API docs, deployment instructions, security policies, operational runbooks, design system, cost model and database README alongside code. Include local/remote dev, migration, backups, incident and rollback instructions. Update with every relevant change.",
+      "evidence": "Documentation diff and independent review."
+    },
+    {
+      "id": "GOV-05",
+      "title": "Machine-checkable applicability and closure",
+      "stages": [
+        "Discovery",
+        "Feasibility",
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "chief-of-staff",
+        "independent-reviewer",
+        "qa-director"
+      ],
+      "rule": "Every task must declare lifecycle stage and canonical rule IDs including universal GOV rules. The coordinator runs the task checker before dispatch or transition. Every closed task needs per-rule results, evidence, actual distinct reviewer identity and revision. Every passing stage checkpoint must enumerate all stage-mapped rules, including individually justified N/A entries; no silent omission, fabricated evidence, or N/A for universal GOV rules. The stage checker validates record completeness only; verify evidence and actual authority separately.",
+      "evidence": "Validated PLAN.json and stage-gate record, actual review evidence and revision."
+    },
+    {
+      "id": "DAT-09",
+      "title": "Shared environment locking and Supabase runbook",
+      "stages": [
+        "Feasibility",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "data-engineer",
+        "backend-engineer",
+        "devops-engineer",
+        "chief-of-staff"
+      ],
+      "rule": "Declare non-secret canonical project refs as shared resources in task plans for all remote database operations. Serialize mutations and conflicting tests across agents even with disjoint files. Before any command verify target dev/prod ref, expected migration history, credentials and permitted operation. Keep version-controlled, reproducible SQL migrations, idempotent synthetic seeds and generated types in supabase/. The supabase/README.md contains concrete commands with environment placeholders, migration creation and apply, safety checks, clean reset only locally, rollback/forward fix, backup and restore. Production migrations run only through restricted approved path; do not use service-role or DB credentials from frontend.",
+      "evidence": "Resource lock declarations, runbook, target confirmation, migration history and isolated test results."
+    },
+    {
+      "id": "CIC-07",
+      "title": "Trusted scheduled operations on free GitHub",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "devops-engineer",
+        "security-engineer",
+        "platform-security-director",
+        "sre-engineer",
+        "data-engineer"
+      ],
+      "rule": "Resolve the tension between unprotected private repos and scheduled production backups: production database, R2 backup and release secrets must never be exposed to workflows editable by development agents. Use a separate founder-controlled operations repository or equivalent isolated runner/workflow with restricted writers and credentials; GitHub Actions preferred, GitLab CI supported. Schedule daily backups, pre-migration backups and weekly restore checks there, not in an agent-writable workflow. Restrict read/export credentials to verified backup needs, R2 permissions to approved bucket/prefix; if complete export needs elevated credentials, isolate them and escalate. Verify schedule delays, missed runs and actual alert delivery. Do not assume encrypted CI secrets are a security boundary against workflow editors.",
+      "evidence": "Trust-boundary ADR, repository/runner access review, scheduled run and alert evidence; proof agent cannot edit credential-bearing workflow."
+    },
+    {
+      "id": "OPS-05",
+      "title": "Database and object recovery procedure",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "sre-engineer",
+        "devops-engineer",
+        "data-engineer",
+        "security-engineer"
+      ],
+      "rule": "Use Supabase CLI logical export with explicit roles, schema and data scopes; verify managed/auth schema coverage and migration history, using supported procedures for excluded objects rather than claiming a full project snapshot. Back up Storage objects separately with a manifest and validate consistency with metadata. Store encrypted archives and checksums in R2; keys separated from backups. Restore into isolated temporary Supabase-compatible environment, never shared development or production for a drill. Verify login/auth, RLS, storage downloads, integrity, schema/version, functions and recovery time. Keep backup scripts and restore instructions in supabase/backups/. Document configuration/secrets that require separate secure recovery, and limitations of logical dumps (no automatic PITR).",
+      "evidence": "Backup scope manifest, restore test report, integrity checks and measured RPO/RTO, documented exclusions."
+    },
+    {
+      "id": "DOC-03",
+      "title": "Individual technical team documentation",
+      "stages": [
+        "Definition",
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "cto",
+        "solution-architect",
+        "frontend-engineer",
+        "backend-engineer",
+        "mobile-engineer",
+        "data-engineer",
+        "devops-engineer",
+        "security-engineer",
+        "qa-engineer",
+        "sre-engineer",
+        "design-director"
+      ],
+      "rule": "Each technical team maintains its own product stack and responsibilities in docs/engineering/ (frontend, backend/API, mobile, database/auth, infrastructure/DevOps, security, QA, observability). Include chosen versions, configuration locations, architecture/ADR, applicable rule IDs, required checks, runbooks and justified N/A items. Shared design and cost docs remain authoritative; link, do not fork decisions. Do not confuse canonical role instructions with product implementation evidence.",
+      "evidence": "Per-team technical files, updated stack manifest and review of drift against ADRs."
+    },
+    {
+      "id": "QA-05",
+      "title": "Reusable CI and deployment acceptance contract",
+      "stages": [
+        "Architecture",
+        "Build",
+        "Validation",
+        "Launch",
+        "Operate"
+      ],
+      "owners": [
+        "qa-engineer",
+        "devops-engineer",
+        "security-engineer",
+        "accessibility-specialist",
+        "mobile-engineer",
+        "independent-reviewer"
+      ],
+      "rule": "Before a product is ready, implement a provider-neutral check contract invoked by GitHub Actions or GitLab CI. Each applicable required check reports pass/fail/blocked, tool version, exact revision, artifact/log and justified N/A if absent; missing evidence fails the release gate. Include unit/integration, web and mobile E2E, component, API contract/breaking changes, accessibility (axe/Playwright and native), Lighthouse accessibility and performance >=90 for web, k6, scans, Terraform and migration checks. Keep PR and deployment results separate and re-run for changed revisions. Test pipelines with deliberate failure before relying on gates; no claim of enforced merges on GitHub Free.",
+      "evidence": "Product CI config and check manifest, intentionally failing test run, PR/MR and deployment evidence tied to revision."
+    }
+  ]
+}

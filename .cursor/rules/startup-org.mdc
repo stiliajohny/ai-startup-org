@@ -1,0 +1,5 @@
+---
+description: Startup organisation entry point and delegation contract
+alwaysApply: true
+---
+Read `AGENTS.md` and follow its Chief of Staff contract. Use native custom agents in `.cursor/agents/` and skills in `.cursor/skills/` where available. Founder retains approval authority. Do not treat this rule as a security sandbox.

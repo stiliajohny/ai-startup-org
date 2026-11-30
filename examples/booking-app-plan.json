@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "id": "T-1",
+      "role": "market-researcher",
+      "objective": "Assess alternatives for a booking product",
+      "acceptance": "Identify sourced alternatives and unknowns",
+      "depends_on": [],
+      "write_paths": [],
+      "tier": "autonomous",
+      "status": "ready",
+      "stage": "Discovery",
+      "rule_ids": [
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05"
+      ],
+      "resources": []
+    },
+    {
+      "id": "T-2",
+      "role": "product-manager",
+      "objective": "Propose MVP scope",
+      "acceptance": "Prioritized requirements and measurable criteria",
+      "depends_on": [
+        "T-1"
+      ],
+      "write_paths": [],
+      "tier": "autonomous",
+      "status": "proposed",
+      "stage": "Definition",
+      "rule_ids": [
+        "ARC-07",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05"
+      ],
+      "resources": []
+    },
+    {
+      "id": "T-3",
+      "role": "backend-engineer",
+      "objective": "Implement booking endpoint after approved scope",
+      "acceptance": "Local tests cover happy path, conflict and invalid inputs",
+      "depends_on": [
+        "T-2"
+      ],
+      "write_paths": [
+        "apps/web/src/booking",
+        "apps/web/tests/booking"
+      ],
+      "tier": "autonomous",
+      "status": "proposed",
+      "stage": "Build",
+      "rule_ids": [
+        "ARC-03",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "QA-01",
+        "QA-02"
+      ],
+      "resources": []
+    }
+  ]
+}
